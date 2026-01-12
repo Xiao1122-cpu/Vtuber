@@ -1,0 +1,148 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+	pageEncoding="UTF-8"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Đăng Nhập</title>
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+	rel="stylesheet"
+	integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+	crossorigin="anonymous">
+</head>
+<style>
+.main-content {
+	margin-left: 90px;
+	/* Căn giữa theo chiều dọc và ngang */
+	min-height: calc(100vh - 70px);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+}
+
+.login-card {
+	background-color: #dbdbdb; /* Màu xám nền form */
+	width: 100%;
+	max-width: 600px;
+	border-radius: 20px;
+	padding: 50px 40px;
+	text-align: center;
+	box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* Logo trong form Login */
+.login-logo-wrapper {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 15px;
+	margin-bottom: 20px;
+}
+
+.login-brand-name {
+	font-size: 2.2rem;
+	font-weight: 700;
+	color: #222;
+	letter-spacing: 1px;
+}
+
+.login-title {
+	font-size: 2rem;
+	font-weight: 400;
+	color: #000;
+	margin-bottom: 40px;
+}
+
+/* Inputs */
+.form-control-lg {
+	border-radius: 10px;
+	border: none;
+	padding: 15px 20px;
+	font-size: 1.1rem;
+	margin-bottom: 5px; /* Giảm margin để chừa chỗ cho lỗi */
+	background-color: #ffffff;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.form-group {
+	margin-bottom: 20px;
+	text-align: left; /* Căn trái để text lỗi thẳng hàng */
+}
+
+.form-control-lg:focus {
+	box-shadow: 0 0 0 4px rgba(106, 125, 243, 0.25);
+}
+
+/* Footer Links */
+.form-footer {
+	display: flex;
+	justify-content: space-between;
+	font-size: 1rem;
+	font-weight: 500;
+	padding: 0 10px;
+	margin-top: 20px;
+}
+
+.form-footer a {
+	color: #222;
+	text-decoration: underline;
+}
+
+.form-footer a:hover {
+	color: #6a7df3;
+}
+</style>
+<body>
+	<jsp:include page="/component/user/sidebar.jsp"></jsp:include>
+	<jsp:include page="/component/user/headers.jsp"></jsp:include>
+
+	<div class="main-content bg-primary bg-opacity-10">
+		<div class="login-card bg-light">
+			<div class="login-logo-wrapper">
+				<img alt=""
+					src="${pageContext.request.contextPath}/images/logo2.png"
+					style="width: 300px;">
+			</div>
+			<h2 class="login-title">Đăng Nhập</h2>
+
+			<c:if test="${not empty message}">
+				<div class="alert alert-danger mb-4">${message}</div>
+				<c:remove var="message"/>
+			</c:if>
+
+			<form action="${pageContext.request.contextPath}/login" method="POST">
+
+				<div class="form-group">
+					<label class="form-label">Tên tài khoản/Email</label>
+					<input type="text" class="form-control form-control-lg" name="username" value="${bean.username}" placeholder="Tên tài khoản"> 
+					<small class="text-danger ps-2">${bean.error.errUsername}</small>
+					<small class="text-danger ps-2">${errNammOrEmail}</small>
+				</div>
+
+				<div class="form-group">
+					<label class="form-label">Mật Khẩu</label>
+					<input type="password" class="form-control form-control-lg" name="password" value="${bean.password}" placeholder="Mật khẩu">
+					<small class="text-danger ps-2">${bean.error.errPassword}</small>
+					<small class="text-danger ps-2">${errPassword}</small>
+				</div>
+
+				<button type="submit" class="btn btn-primary w-100">Đăng
+					Nhập</button>
+
+				<div class="form-footer">
+					<a href="register">Đăng Ký</a>
+				</div>
+			</form>
+
+		</div>
+	</div>
+
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+		crossorigin="anonymous"></script>
+</body>
+</html>
